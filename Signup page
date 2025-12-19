@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Homepage</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .signup-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    .signup-container h2 {
+      margin-bottom: 20px;
+    }
+    .signup-btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .google { background: #db4437; color: #fff; }
+    .apple { background: #000; color: #fff; }
+    .email { background: #4285f4; color: #fff; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .suggestions {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Sign Up</h2>
+    <button class="signup-btn google">Sign up with Google</button>
+    <button class="signup-btn apple">Sign up with Apple</button>
+    <input type="text" id="email" placeholder="Enter your email">
+    <div class="suggestions" id="suggestions"></div>
+    <button class="signup-btn email">Sign up with Email</button>
+  </div>
+
+  <script>
+    const emailInput = document.getElementById('email');
+    const suggestionsDiv = document.getElementById('suggestions');
+    const domains = ["@gmail.com", "@yahoo.com", "@outlook.com", "@hotmail.com"];
+
+    emailInput.addEventListener("input", () => {
+      const value = emailInput.value;
+      if (value.includes("@")) {
+        suggestionsDiv.innerHTML = "";
+        return;
+      }
+      suggestionsDiv.innerHTML = domains.map(domain => value + domain).join("<br>");
+    });
+  </script>
+</body>
+</html>
